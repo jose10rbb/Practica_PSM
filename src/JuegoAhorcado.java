@@ -1,7 +1,11 @@
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 public class JuegoAhorcado {
 
     private final String palabraSecreta;
     private final char[] progreso;
+    private final Set<Character> letrasProbadas;
 
     public JuegoAhorcado(String palabraSecreta) {
         if (palabraSecreta == null || palabraSecreta.trim().isEmpty()) {
@@ -13,6 +17,44 @@ public class JuegoAhorcado {
             char c = this.palabraSecreta.charAt(i);
             this.progreso[i] = (c == ' ') ? ' ' : '_';
         }
+        this.letrasProbadas = new LinkedHashSet<>();
+    }
+
+    public boolean probarLetra(char letra) {
+        char letraMayus = Character.toUpperCase(letra);
+        letrasProbadas.add(letraMayus);
+
+        boolean acierto = false;
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+            if (palabraSecreta.charAt(i) == letraMayus) {
+                progreso[i] = letraMayus;
+                acierto = true;
+            }
+        }
+        return acierto;
+    }
+
+    public boolean estaPalabraCompleta() {
+        for (char c : progreso) {
+            if (c == '_') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public String obtenerLetrasProbadas() {
+        if (letrasProbadas.isEmpty()) {
+            return "(ninguna)";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (char c : letrasProbadas) {
+            if (sb.length() > 0) {
+                sb.append(", ");
+            }
+            sb.append(c);
+        }
+        return sb.toString();
     }
 
     public String obtenerPalabraOculta() {
