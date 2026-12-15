@@ -11,7 +11,7 @@ public class Main {
             System.out.println();
             System.out.println("=== JUEGO DEL AHORCADO (v1.1) ===");
             System.out.println("1. Partida contra el sistema (1 jugador)");
-            System.out.println("2. Partida dos jugadores (roles alternos)");
+            System.out.println("2. Competicion 2 jugadores (al mejor de 5)");
             System.out.println("0. Salir");
             System.out.print("Elige una opcion: ");
 
@@ -48,20 +48,23 @@ public class Main {
 
     private static void jugarDosJugadores(Scanner scanner) {
         System.out.println();
-        System.out.println("=== MODO 2 JUGADORES (ROLES ALTERNOS) ===");
+        System.out.println("=== COMPETICION 2 JUGADORES (AL MEJOR DE 5) ===");
         String j1 = leerNombreJugador(scanner, "Nombre del Jugador 1", "Jugador 1");
         String j2 = leerNombreJugador(scanner, "Nombre del Jugador 2", "Jugador 2");
         PartidaDosJugadores partida = new PartidaDosJugadores(j1, j2);
+        System.out.println("Gana el primero que consiga " + partida.getVictoriasParaGanar() + " victorias.");
 
-        while (true) {
+        while (!partida.hayGanador()) {
             System.out.println();
-            System.out.println("--- Ronda " + partida.getRondaActual() + " ---");
+            System.out.println("--- Ronda " + partida.getRondaActual() + " de " + partida.getMaxRondas() + " ---");
+            System.out.println("Marcador: " + partida.obtenerMarcador());
             System.out.println("Propone palabra: " + partida.getProponenteActual());
             System.out.println("Adivina: " + partida.getAdivinadorActual());
 
             String palabraSecreta = leerPalabraSecreta(scanner, partida.getProponenteActual());
             if (palabraSecreta == null) {
-                break;
+                System.out.println("Competicion interrumpida.");
+                return;
             }
 
             JuegoAhorcado juego = new JuegoAhorcado(palabraSecreta);
@@ -70,18 +73,20 @@ public class Main {
 
             boolean completada = jugarRonda(scanner, juego);
             if (!completada) {
-                break;
+                System.out.println("Competicion interrumpida.");
+                return;
             }
 
-            System.out.print("Jugar otra ronda alternando roles? (s/n): ");
-            if (!scanner.hasNextLine()) {
-                break;
-            }
-            String respuesta = scanner.nextLine().trim().toLowerCase();
-            if (!respuesta.equals("s")) {
-                break;
-            }
-            partida.avanzarRonda();
+            String ganadorRonda = partida.registrarResultadoRonda(juego.estaGanado());
+            System.out.println("Punto para " + ganadorRonda + "! Marcador: " + partida.obtenerMarcador());
+        }
+
+        if (partida.hayGanador()) {
+            System.out.println();
+            System.out.println("=== FIN DE LA COMPETICION ===");
+            System.out.println("Marcador final: " + partida.obtenerMarcador());
+            System.out.println("Rondas jugadas: " + partida.getRondasJugadas() + "/" + partida.getMaxRondas());
+            System.out.println("Ganador: " + partida.getGanador());
         }
     }
 
