@@ -104,6 +104,10 @@ public class Main {
                 System.out.println("Partida interrumpida.");
                 return false;
             }
+            if (juego.yaProbada(letra)) {
+                System.out.println("La letra '" + letra + "' ya fue probada. No consume ningun intento.");
+                continue;
+            }
 
             boolean acierto = juego.probarLetra(letra);
             if (acierto) {
