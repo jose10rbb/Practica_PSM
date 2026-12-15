@@ -1,0 +1,8 @@
+fase,minutos_reales,porcentaje_tiempo,defectos_inyectados,defectos_eliminados,minutos_estimados,interrupciones_min,epe_porcentaje
+Planning,5.0,11.63%,0,0,,,
+Design,4.0,9.30%,0,0,,,
+Code,26.0,60.47%,0,0,,,
+Compile,4.0,9.30%,0,0,,,
+Test,3.0,6.98%,0,0,,,
+Postmortem,1.0,2.33%,0,0,,,
+Total,43.0,100.00%,0,0,75.0,2.0,-42.67%
