@@ -11,7 +11,7 @@ public class Main {
         System.out.println("=== JUEGO DEL AHORCADO (v1.0) ===");
         System.out.println("Palabra seleccionada (" + juego.getLongitudPalabra() + " letras):");
 
-        while (!juego.estaPalabraCompleta() && !juego.haAgotadoIntentos()) {
+        while (!juego.estaTerminado()) {
             System.out.println();
             System.out.println(DibujoAhorcado.obtenerDibujo(juego.getIntentosFallidos()));
             System.out.println("Palabra: " + juego.obtenerPalabraOculta());
@@ -33,17 +33,25 @@ public class Main {
             }
         }
 
-        if (juego.estaPalabraCompleta()) {
-            System.out.println();
-            System.out.println("Palabra completada: " + juego.obtenerPalabraOculta());
-        } else if (juego.haAgotadoIntentos()) {
-            System.out.println();
-            System.out.println(DibujoAhorcado.obtenerDibujo(juego.getIntentosFallidos()));
-            System.out.println("Limite de errores alcanzado (" + juego.getIntentosFallidos() + "/"
-                    + juego.getMaxIntentos() + ").");
-        }
+        mostrarResultadoFinal(juego);
 
         scanner.close();
+    }
+
+    private static void mostrarResultadoFinal(JuegoAhorcado juego) {
+        if (juego.estaGanado()) {
+            System.out.println();
+            System.out.println(DibujoAhorcado.obtenerDibujo(juego.getIntentosFallidos()));
+            System.out.println("=== VICTORIA ===");
+            System.out.println("Has adivinado la palabra: " + juego.getPalabraSecreta());
+            System.out.println("Errores cometidos: " + juego.getIntentosFallidos() + "/" + juego.getMaxIntentos());
+        } else if (juego.estaPerdido()) {
+            System.out.println();
+            System.out.println(DibujoAhorcado.obtenerDibujo(juego.getIntentosFallidos()));
+            System.out.println("=== DERROTA ===");
+            System.out.println("Has agotado los " + juego.getMaxIntentos() + " intentos fallidos.");
+            System.out.println("La palabra secreta era: " + juego.getPalabraSecreta());
+        }
     }
 
     private static char leerLetra(Scanner scanner) {

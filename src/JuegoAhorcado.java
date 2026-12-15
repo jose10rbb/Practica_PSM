@@ -25,6 +25,9 @@ public class JuegoAhorcado {
     }
 
     public boolean probarLetra(char letra) {
+        if (estaTerminado()) {
+            return false;
+        }
         char letraMayus = Character.toUpperCase(letra);
         letrasProbadas.add(letraMayus);
 
@@ -64,6 +67,18 @@ public class JuegoAhorcado {
             }
         }
         return true;
+    }
+
+    public boolean estaGanado() {
+        return estaPalabraCompleta() && !haAgotadoIntentos();
+    }
+
+    public boolean estaPerdido() {
+        return haAgotadoIntentos() && !estaPalabraCompleta();
+    }
+
+    public boolean estaTerminado() {
+        return estaGanado() || estaPerdido();
     }
 
     public String obtenerLetrasProbadas() {
