@@ -1,0 +1,489 @@
+{
+  "schema_version": "PSM-CMEPPS-2026-E3",
+  "project_metadata": {
+    "student_id": "Jose Antonio Garcia Cadenas (jose10rbb)",
+    "course": "CMEPPS 2026/2027 - Grado en Ingenieria Informatica, ETSI (Universidad de Huelva)",
+    "project_name": "Juego del Ahorcado en consola (Java SE)",
+    "psp_template": "PSP0 (Process Dashboard)",
+    "github_repository_url": "https://github.com/jose10rbb/Practica_PSM",
+    "github_project_url": "https://github.com/users/jose10rbb/projects/1",
+    "github_milestones_url": "https://github.com/jose10rbb/Practica_PSM/milestones",
+    "loc_counting_criterion": "SLOC fisicos (lineas de codigo ejecutables/declarativas no blancas ni comentarios) medidos con scripts/contar_metricas.py sobre el directorio src/"
+  },
+  "metric_mapping_from_e1": [
+    {
+      "e1_metric_name": "Esfuerzo estimado total (PSP0)",
+      "metric_id": "PLAN_EFFORT_ESTIMATED",
+      "unit": "minutes",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Esfuerzo real total ejecutado (PSP0, excluyendo interrupciones)",
+      "metric_id": "PLAN_EFFORT_ACTUAL",
+      "unit": "minutes",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Error porcentual de estimacion de esfuerzo (EPE)",
+      "metric_id": "PLAN_EFFORT_ESTIMATION_ERROR",
+      "unit": "percentage",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Unidades de trabajo (Issues) comprometidas en el Milestone",
+      "metric_id": "PLAN_ISSUES_COMMITTED",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Unidades de trabajo (Issues) completadas en el Milestone",
+      "metric_id": "PLAN_ISSUES_COMPLETED",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Cambios de alcance durante el incremento",
+      "metric_id": "PLAN_SCOPE_CHANGES",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Tiempo de ciclo por unidad de trabajo (Issue/PR)",
+      "metric_id": "PLAN_UNIT_CYCLE_TIME",
+      "unit": "hours",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Distribucion de esfuerzo real por fases PSP0",
+      "metric_id": "RES_EFFORT_BY_PHASE",
+      "unit": "minutes",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Tiempo de interrupciones registradas en PSP0",
+      "metric_id": "RES_INTERRUPTION_TIME",
+      "unit": "minutes",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Tamano fisico total acumulado del codigo fuente (SLOC)",
+      "metric_id": "SIZE_LOC_TOTAL",
+      "unit": "sloc",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Incremento neto de tamano fisico respecto a la version anterior",
+      "metric_id": "SIZE_LOC_DELTA",
+      "unit": "sloc",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Numero de clases del producto",
+      "metric_id": "SIZE_CLASSES_COUNT",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Numero de metodos del producto",
+      "metric_id": "SIZE_METHODS_COUNT",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Complejidad ciclomatica ponderada por clase (WMC)",
+      "metric_id": "SIZE_COMPLEXITY_WMC",
+      "unit": "na",
+      "status": "Excluida en Plan E1 (NA)"
+    },
+    {
+      "e1_metric_name": "Defectos inyectados por fase PSP0",
+      "metric_id": "QUAL_DEFECTS_INJECTED_PHASE",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Defectos eliminados por fase PSP0",
+      "metric_id": "QUAL_DEFECTS_REMOVED_PHASE",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Tiempo de correccion de defectos",
+      "metric_id": "QUAL_DEFECT_FIX_TIME",
+      "unit": "minutes",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Eficiencia de eliminacion de defectos (DRE)",
+      "metric_id": "QUAL_DEFECT_REMOVAL_EFFICIENCY",
+      "unit": "percentage",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Tiempo medio de resolucion de defectos",
+      "metric_id": "QUAL_MEAN_DEFECT_RESOLUTION_TIME",
+      "unit": "minutes",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Casos de prueba funcionales y de regresion ejecutados/superados",
+      "metric_id": "QUAL_TEST_CASES_PASSED",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Defectos de regresion sobre funcionalidad previa",
+      "metric_id": "QUAL_REGRESSION_DEFECTS",
+      "unit": "count",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Trazabilidad de publicacion (Release tag, commit y fecha)",
+      "metric_id": "TECH_RELEASE_INFO",
+      "unit": "metadata",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Lead time de entrega desde cierre de codigo hasta publicacion de Release",
+      "metric_id": "TECH_LEAD_TIME_DELIVERY",
+      "unit": "hours",
+      "status": "Mapeada OK"
+    },
+    {
+      "e1_metric_name": "Ejecuciones de integracion continua (CI / GitHub Actions)",
+      "metric_id": "TECH_CI_EXECUTIONS",
+      "unit": "na",
+      "status": "Excluida en Plan E1 (NA)"
+    }
+  ],
+  "increments": [
+    {
+      "increment_id": "v1.0",
+      "description": "Incremento 1 (v1.0) - Juego del Ahorcado contra el sistema",
+      "timestamps": {
+        "psp0_start": "2026-12-14T13:15:14+01:00",
+        "psp0_postmortem_close": "2026-12-15T17:48:27+01:00",
+        "last_code_commit": "2026-12-15T17:02:20+01:00",
+        "release_published": "2026-12-15T17:22:00+01:00"
+      },
+      "metrics": {
+        "PLAN_EFFORT_ESTIMATED": 75,
+        "PLAN_EFFORT_ACTUAL": 76,
+        "PLAN_EFFORT_ESTIMATION_ERROR": 1.33,
+        "PLAN_ISSUES_COMMITTED": 4,
+        "PLAN_ISSUES_COMPLETED": 4,
+        "PLAN_SCOPE_CHANGES": 0,
+        "PLAN_UNIT_CYCLE_TIME": {
+          "unit": "hours",
+          "mean_hours": 0.0556,
+          "mean_minutes": 3.33,
+          "items": [
+            {
+              "issue": "#2",
+              "pr": "#12",
+              "commit_sha": "dadcb7b494de65af84f730223b2bc0747d8e6939",
+              "started_at": "2026-12-14T13:25:30+01:00",
+              "closed_at": "2026-12-14T13:31:59+01:00",
+              "cycle_time_hours": 0.1081,
+              "cycle_time_minutes": 6.48
+            },
+            {
+              "issue": "#3",
+              "pr": "#13",
+              "commit_sha": "cce6a80a0dffd88e6514e405403cba220d31fd2b",
+              "started_at": "2026-12-14T13:39:42+01:00",
+              "closed_at": "2026-12-14T13:42:43+01:00",
+              "cycle_time_hours": 0.0503,
+              "cycle_time_minutes": 3.02
+            },
+            {
+              "issue": "#4",
+              "pr": "#14",
+              "commit_sha": "e9a8df1a60413908ac05e824b5b83a7189d2105a",
+              "started_at": "2026-12-15T16:55:18+01:00",
+              "closed_at": "2026-12-15T16:57:11+01:00",
+              "cycle_time_hours": 0.0314,
+              "cycle_time_minutes": 1.88
+            },
+            {
+              "issue": "#5",
+              "pr": "#15",
+              "commit_sha": "3df73466848a7179491f5f225f66eaa29f8ba781",
+              "started_at": "2026-12-15T17:00:23+01:00",
+              "closed_at": "2026-12-15T17:02:20+01:00",
+              "cycle_time_hours": 0.0325,
+              "cycle_time_minutes": 1.95
+            }
+          ]
+        },
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 5,
+          "design": 4,
+          "code": 26,
+          "compile": 4,
+          "test": 3,
+          "postmortem": 34
+        },
+        "RES_INTERRUPTION_TIME": 2,
+        "SIZE_LOC_TOTAL": 239,
+        "SIZE_LOC_DELTA": 239,
+        "SIZE_CLASSES_COUNT": 4,
+        "SIZE_METHODS_COUNT": 22,
+        "SIZE_COMPLEXITY_WMC": "NA",
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 0,
+          "test": 0,
+          "postmortem": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 0,
+          "test": 0,
+          "postmortem": 0
+        },
+        "QUAL_DEFECT_FIX_TIME": 0,
+        "QUAL_DEFECT_REMOVAL_EFFICIENCY": "NA",
+        "QUAL_MEAN_DEFECT_RESOLUTION_TIME": "NA",
+        "QUAL_TEST_CASES_PASSED": {
+          "passed": 4,
+          "total": 4,
+          "pass_rate_pct": 100
+        },
+        "QUAL_REGRESSION_DEFECTS": 0,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.0",
+          "release_url": "https://github.com/jose10rbb/Practica_PSM/releases/tag/v1.0",
+          "release_commit_sha": "815e3a33aa2aa05b15f48018497bbb200e02f1cd",
+          "code_freeze_commit_sha": "3df73466848a7179491f5f225f66eaa29f8ba781",
+          "published_at": "2026-12-15T17:22:00+01:00"
+        },
+        "TECH_LEAD_TIME_DELIVERY": 0.3278,
+        "TECH_CI_EXECUTIONS": "NA"
+      },
+      "custom_metrics": {
+        "EFFORT_E2_INTERMEDIATE_SNAPSHOT": {
+          "description": "Esfuerzo real acumulado registrado en el respaldo intermedio de E2 (17:15) antes del cierre completo de Postmortem",
+          "value": 43,
+          "unit": "minutes",
+          "epe_e2_pct": -42.67
+        },
+        "FILE_STRUCTURE_BREAKDOWN": {
+          "description": "Desglose por archivo en src/ (SLOC / Clases / Metodos)",
+          "files": [
+            {
+              "file": "BancoPalabras.java",
+              "sloc": 18,
+              "classes": 1,
+              "methods": 3
+            },
+            {
+              "file": "DibujoAhorcado.java",
+              "sloc": 60,
+              "classes": 1,
+              "methods": 2
+            },
+            {
+              "file": "JuegoAhorcado.java",
+              "sloc": 98,
+              "classes": 1,
+              "methods": 14
+            },
+            {
+              "file": "Main.java",
+              "sloc": 63,
+              "classes": 1,
+              "methods": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "increment_id": "v1.1",
+      "description": "Incremento 2 (v1.1) - Competicion 2 jugadores al mejor de 5 y mantenimiento",
+      "timestamps": {
+        "psp0_start": "2026-12-15T20:10:57+01:00",
+        "psp0_postmortem_close": "2026-12-15T21:02:10+01:00",
+        "last_code_commit": "2026-12-15T20:54:09+01:00",
+        "release_published": "2026-12-15T21:08:43+01:00"
+      },
+      "metrics": {
+        "PLAN_EFFORT_ESTIMATED": 50,
+        "PLAN_EFFORT_ACTUAL": 51,
+        "PLAN_EFFORT_ESTIMATION_ERROR": 2,
+        "PLAN_ISSUES_COMMITTED": 5,
+        "PLAN_ISSUES_COMPLETED": 5,
+        "PLAN_SCOPE_CHANGES": 0,
+        "PLAN_UNIT_CYCLE_TIME": {
+          "unit": "hours",
+          "mean_hours": 0.0533,
+          "mean_minutes": 3.2,
+          "items": [
+            {
+              "issue": "#6",
+              "pr": "#16",
+              "commit_sha": "0751d4aad69fc05f93f9123cbe11e1451d919289",
+              "started_at": "2026-12-15T20:26:34+01:00",
+              "closed_at": "2026-12-15T20:28:58+01:00",
+              "cycle_time_hours": 0.04,
+              "cycle_time_minutes": 2.4
+            },
+            {
+              "issue": "#7",
+              "pr": "#17",
+              "commit_sha": "551358a0d2e8b004fac4ff375956ea4eb05b79a2",
+              "started_at": "2026-12-15T20:32:04+01:00",
+              "closed_at": "2026-12-15T20:34:00+01:00",
+              "cycle_time_hours": 0.0322,
+              "cycle_time_minutes": 1.93
+            },
+            {
+              "issue": "#8",
+              "pr": "#18",
+              "commit_sha": "0b7dec9820c5926c5406754d0f67237cbd9ba3fe",
+              "started_at": "2026-12-15T20:36:04+01:00",
+              "closed_at": "2026-12-15T20:37:50+01:00",
+              "cycle_time_hours": 0.0294,
+              "cycle_time_minutes": 1.77
+            },
+            {
+              "issue": "#9",
+              "pr": "#19",
+              "commit_sha": "1a9a09185b7f8c30c96ec06ddb729556f811f8e7",
+              "started_at": "2026-12-15T20:52:04+01:00",
+              "closed_at": "2026-12-15T20:54:09+01:00",
+              "cycle_time_hours": 0.0347,
+              "cycle_time_minutes": 2.08
+            },
+            {
+              "issue": "#10",
+              "pr": "#20",
+              "commit_sha": "f9677fae138ec6fce250f161f87145506e730c68",
+              "started_at": "2026-12-15T20:59:23+01:00",
+              "closed_at": "2026-12-15T21:07:11+01:00",
+              "cycle_time_hours": 0.13,
+              "cycle_time_minutes": 7.8
+            }
+          ]
+        },
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 4,
+          "design": 10,
+          "code": 22,
+          "compile": 4,
+          "test": 7,
+          "postmortem": 4
+        },
+        "RES_INTERRUPTION_TIME": 0,
+        "SIZE_LOC_TOTAL": 459,
+        "SIZE_LOC_DELTA": 220,
+        "SIZE_CLASSES_COUNT": 5,
+        "SIZE_METHODS_COUNT": 47,
+        "SIZE_COMPLEXITY_WMC": "NA",
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 0,
+          "test": 0,
+          "postmortem": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 0,
+          "test": 0,
+          "postmortem": 0
+        },
+        "QUAL_DEFECT_FIX_TIME": 0,
+        "QUAL_DEFECT_REMOVAL_EFFICIENCY": "NA",
+        "QUAL_MEAN_DEFECT_RESOLUTION_TIME": "NA",
+        "QUAL_TEST_CASES_PASSED": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate_pct": 100
+        },
+        "QUAL_REGRESSION_DEFECTS": 0,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.1",
+          "release_url": "https://github.com/jose10rbb/Practica_PSM/releases/tag/v1.1",
+          "release_commit_sha": "f9677fae138ec6fce250f161f87145506e730c68",
+          "code_freeze_commit_sha": "1a9a09185b7f8c30c96ec06ddb729556f811f8e7",
+          "published_at": "2026-12-15T21:08:43+01:00"
+        },
+        "TECH_LEAD_TIME_DELIVERY": 0.2428,
+        "TECH_CI_EXECUTIONS": "NA"
+      },
+      "custom_metrics": {
+        "CALENDAR_DURATION_HOURS": {
+          "description": "Duracion de calendario de la sesion PSP0 en v1.1 (0.85 h / 51.2 min)",
+          "value": 0.85,
+          "unit": "hours"
+        },
+        "FILE_STRUCTURE_BREAKDOWN": {
+          "description": "Desglose por archivo en src/ (SLOC / Clases / Metodos)",
+          "files": [
+            {
+              "file": "BancoPalabras.java",
+              "sloc": 18,
+              "classes": 1,
+              "methods": 3
+            },
+            {
+              "file": "DibujoAhorcado.java",
+              "sloc": 60,
+              "classes": 1,
+              "methods": 2
+            },
+            {
+              "file": "JuegoAhorcado.java",
+              "sloc": 104,
+              "classes": 1,
+              "methods": 15
+            },
+            {
+              "file": "PartidaDosJugadores.java",
+              "sloc": 102,
+              "classes": 1,
+              "methods": 18
+            },
+            {
+              "file": "Main.java",
+              "sloc": 175,
+              "classes": 1,
+              "methods": 9
+            }
+          ],
+          "test_suite": "tests/PruebasRegresionV11.java (CP-01..CP-08)"
+        },
+        "IMPROVEMENT_HYPOTHESIS_EVALUATION": {
+          "action_applied": "Estimar usando el ritmo real de v1.0 (~0.18 min/SLOC) + reforzar Design (>=15%) y Test (>=15%) con bateria de regresion sobre v1.0",
+          "criteria_results": [
+            {
+              "criterion_id": "C1",
+              "target": "|EPE| <= 20%",
+              "status": "CUMPLIDO",
+              "actual_value_pct": 2,
+              "baseline_e2_value_pct": -42.67
+            },
+            {
+              "criterion_id": "C2",
+              "target": "0 regresiones en v1.0",
+              "status": "CUMPLIDO",
+              "design_share_pct": 19.61,
+              "test_share_pct": 13.73,
+              "tests_passed": "8/8",
+              "regression_defects": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
