@@ -11,9 +11,12 @@ public class Main {
         System.out.println("=== JUEGO DEL AHORCADO (v1.0) ===");
         System.out.println("Palabra seleccionada (" + juego.getLongitudPalabra() + " letras):");
 
-        while (!juego.estaPalabraCompleta()) {
+        while (!juego.estaPalabraCompleta() && !juego.haAgotadoIntentos()) {
             System.out.println();
+            System.out.println(DibujoAhorcado.obtenerDibujo(juego.getIntentosFallidos()));
             System.out.println("Palabra: " + juego.obtenerPalabraOculta());
+            System.out.println("Errores: " + juego.getIntentosFallidos() + "/" + juego.getMaxIntentos()
+                    + " (restantes: " + juego.getIntentosRestantes() + ")");
             System.out.println("Letras probadas: " + juego.obtenerLetrasProbadas());
 
             char letra = leerLetra(scanner);
@@ -33,6 +36,11 @@ public class Main {
         if (juego.estaPalabraCompleta()) {
             System.out.println();
             System.out.println("Palabra completada: " + juego.obtenerPalabraOculta());
+        } else if (juego.haAgotadoIntentos()) {
+            System.out.println();
+            System.out.println(DibujoAhorcado.obtenerDibujo(juego.getIntentosFallidos()));
+            System.out.println("Limite de errores alcanzado (" + juego.getIntentosFallidos() + "/"
+                    + juego.getMaxIntentos() + ").");
         }
 
         scanner.close();
