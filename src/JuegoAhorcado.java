@@ -24,11 +24,18 @@ public class JuegoAhorcado {
         this.intentosFallidos = 0;
     }
 
+    public boolean yaProbada(char letra) {
+        return letrasProbadas.contains(Character.toUpperCase(letra));
+    }
+
     public boolean probarLetra(char letra) {
         if (estaTerminado()) {
             return false;
         }
         char letraMayus = Character.toUpperCase(letra);
+        if (letrasProbadas.contains(letraMayus)) {
+            return false;
+        }
         letrasProbadas.add(letraMayus);
 
         boolean acierto = false;
