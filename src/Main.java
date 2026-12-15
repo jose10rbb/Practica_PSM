@@ -1,16 +1,91 @@
+import java.io.Console;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        boolean salir = false;
+
+        while (!salir) {
+            System.out.println();
+            System.out.println("=== JUEGO DEL AHORCADO (v1.1) ===");
+            System.out.println("1. Partida contra el sistema (1 jugador)");
+            System.out.println("2. Partida dos jugadores (roles alternos)");
+            System.out.println("0. Salir");
+            System.out.print("Elige una opcion: ");
+
+            if (!scanner.hasNextLine()) {
+                break;
+            }
+            String opcion = scanner.nextLine().trim();
+
+            if (opcion.equals("1")) {
+                jugarContraSistema(scanner);
+            } else if (opcion.equals("2")) {
+                jugarDosJugadores(scanner);
+            } else if (opcion.equals("0")) {
+                System.out.println("Hasta pronto.");
+                salir = true;
+            } else {
+                System.out.println("Opcion no valida. Elige 1, 2 o 0.");
+            }
+        }
+
+        scanner.close();
+    }
+
+    private static void jugarContraSistema(Scanner scanner) {
         BancoPalabras banco = new BancoPalabras();
         String palabra = banco.obtenerPalabraAleatoria();
         JuegoAhorcado juego = new JuegoAhorcado(palabra);
 
-        System.out.println("=== JUEGO DEL AHORCADO (v1.0) ===");
+        System.out.println();
+        System.out.println("=== MODO 1 JUGADOR ===");
         System.out.println("Palabra seleccionada (" + juego.getLongitudPalabra() + " letras):");
+        jugarRonda(scanner, juego);
+    }
 
+    private static void jugarDosJugadores(Scanner scanner) {
+        System.out.println();
+        System.out.println("=== MODO 2 JUGADORES (ROLES ALTERNOS) ===");
+        String j1 = leerNombreJugador(scanner, "Nombre del Jugador 1", "Jugador 1");
+        String j2 = leerNombreJugador(scanner, "Nombre del Jugador 2", "Jugador 2");
+        PartidaDosJugadores partida = new PartidaDosJugadores(j1, j2);
+
+        while (true) {
+            System.out.println();
+            System.out.println("--- Ronda " + partida.getRondaActual() + " ---");
+            System.out.println("Propone palabra: " + partida.getProponenteActual());
+            System.out.println("Adivina: " + partida.getAdivinadorActual());
+
+            String palabraSecreta = leerPalabraSecreta(scanner, partida.getProponenteActual());
+            if (palabraSecreta == null) {
+                break;
+            }
+
+            JuegoAhorcado juego = new JuegoAhorcado(palabraSecreta);
+            System.out.println("Turno de " + partida.getAdivinadorActual() + ". Palabra de "
+                    + juego.getLongitudPalabra() + " letras:");
+
+            boolean completada = jugarRonda(scanner, juego);
+            if (!completada) {
+                break;
+            }
+
+            System.out.print("Jugar otra ronda alternando roles? (s/n): ");
+            if (!scanner.hasNextLine()) {
+                break;
+            }
+            String respuesta = scanner.nextLine().trim().toLowerCase();
+            if (!respuesta.equals("s")) {
+                break;
+            }
+            partida.avanzarRonda();
+        }
+    }
+
+    private static boolean jugarRonda(Scanner scanner, JuegoAhorcado juego) {
         while (!juego.estaTerminado()) {
             System.out.println();
             System.out.println(DibujoAhorcado.obtenerDibujo(juego.getIntentosFallidos()));
@@ -22,7 +97,7 @@ public class Main {
             char letra = leerLetra(scanner);
             if (letra == '\0' || letra == '0') {
                 System.out.println("Partida interrumpida.");
-                break;
+                return false;
             }
 
             boolean acierto = juego.probarLetra(letra);
@@ -34,8 +109,7 @@ public class Main {
         }
 
         mostrarResultadoFinal(juego);
-
-        scanner.close();
+        return true;
     }
 
     private static void mostrarResultadoFinal(JuegoAhorcado juego) {
@@ -51,6 +125,50 @@ public class Main {
             System.out.println("=== DERROTA ===");
             System.out.println("Has agotado los " + juego.getMaxIntentos() + " intentos fallidos.");
             System.out.println("La palabra secreta era: " + juego.getPalabraSecreta());
+        }
+    }
+
+    private static String leerNombreJugador(Scanner scanner, String etiqueta, String defecto) {
+        System.out.print(etiqueta + " (Enter para '" + defecto + "'): ");
+        if (!scanner.hasNextLine()) {
+            return defecto;
+        }
+        String nombre = scanner.nextLine().trim();
+        return nombre.isEmpty() ? defecto : nombre;
+    }
+
+    private static String leerPalabraSecreta(Scanner scanner, String proponente) {
+        Console console = System.console();
+        while (true) {
+            String entrada;
+            if (console != null) {
+                char[] chars = console.readPassword(
+                        proponente + ", introduce la palabra secreta (no se mostrara en pantalla): ");
+                if (chars == null) {
+                    return null;
+                }
+                entrada = new String(chars);
+            } else {
+                System.out.print(proponente + ", introduce la palabra secreta (se ocultara tras confirmar): ");
+                if (!scanner.hasNextLine()) {
+                    return null;
+                }
+                entrada = scanner.nextLine();
+            }
+
+            if (PartidaDosJugadores.esPalabraValida(entrada)) {
+                if (console == null) {
+                    limpiarConsola();
+                }
+                return entrada.trim().toUpperCase();
+            }
+            System.out.println("Palabra no valida. Debe tener al menos 2 letras y solo caracteres alfabeticos.");
+        }
+    }
+
+    private static void limpiarConsola() {
+        for (int i = 0; i < 30; i++) {
+            System.out.println();
         }
     }
 
