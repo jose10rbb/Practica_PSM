@@ -3,9 +3,12 @@ import java.util.Set;
 
 public class JuegoAhorcado {
 
+    public static final int MAX_INTENTOS = 6;
+
     private final String palabraSecreta;
     private final char[] progreso;
     private final Set<Character> letrasProbadas;
+    private int intentosFallidos;
 
     public JuegoAhorcado(String palabraSecreta) {
         if (palabraSecreta == null || palabraSecreta.trim().isEmpty()) {
@@ -18,6 +21,7 @@ public class JuegoAhorcado {
             this.progreso[i] = (c == ' ') ? ' ' : '_';
         }
         this.letrasProbadas = new LinkedHashSet<>();
+        this.intentosFallidos = 0;
     }
 
     public boolean probarLetra(char letra) {
@@ -31,7 +35,26 @@ public class JuegoAhorcado {
                 acierto = true;
             }
         }
+        if (!acierto) {
+            intentosFallidos++;
+        }
         return acierto;
+    }
+
+    public int getIntentosFallidos() {
+        return intentosFallidos;
+    }
+
+    public int getIntentosRestantes() {
+        return Math.max(0, MAX_INTENTOS - intentosFallidos);
+    }
+
+    public int getMaxIntentos() {
+        return MAX_INTENTOS;
+    }
+
+    public boolean haAgotadoIntentos() {
+        return intentosFallidos >= MAX_INTENTOS;
     }
 
     public boolean estaPalabraCompleta() {
